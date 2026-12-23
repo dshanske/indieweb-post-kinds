@@ -309,6 +309,9 @@ The template functions, hooks and view variables are listed in the [developer no
 
 ## Changelog ##
 
+### 4.0.3 ( unreleased ) ###
+* Fix the 4.0.0 data upgrade deleting a citation stored by an older version when its data is damaged and can't be read. It is now left in place. Citations already deleted this way can only be restored from a backup
+
 ### 4.0.2 ( 2026-11-18 ) ###
 * Update the bundled Parse This to 2.0.1, with fixes to how citations are read from microformats, JSON-LD, meta tags, RSS and the WordPress REST API, and updated php-mf2 and HTML5 parsers
 * Fix accented and non-Latin text in media metadata, such as an audio file's title or artist, being garbled when it was saved ("Café" became "CafÃ©"). Metadata already saved this way isn't repaired

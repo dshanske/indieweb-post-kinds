@@ -103,6 +103,56 @@ class UpgradeCoverageTest extends WP_UnitTestCase {
 		$this->assertEmpty( get_post_meta( $id, 'mf2_bookmark-of', true ) );
 	}
 
+	/**
+	 * Stores a serialized citation whose string lengths are wrong, as a
+	 * database charset conversion leaves it.
+	 *
+	 * @param int    $id  Post ID.
+	 * @param string $key Meta key.
+	 * @return string The raw stored value.
+	 */
+	private function add_unreadable_meta( $id, $key ) {
+		global $wpdb;
+		$raw = str_replace( 'Airlines', 'Airlines Inc', serialize( array( 'name' => 'Airlines', 'url' => 'https://example.com/old' ) ) );
+		$wpdb->insert( $wpdb->postmeta, array( 'post_id' => $id, 'meta_key' => $key, 'meta_value' => $raw ) );
+		wp_cache_delete( $id, 'post_meta' );
+		return $raw;
+	}
+
+	/**
+	 * @dataProvider citation_keys
+	 */
+	public function test_unreadable_citation_is_left_alone( $key ) {
+		global $wpdb;
+		$id = self::factory()->post->create();
+		set_post_kind( $id, 'bookmark' );
+		$raw = $this->add_unreadable_meta( $id, $key );
+
+		// PHP reports the damaged value whenever it is read.
+		$this->assertSame( array(), @Kind_Upgrade::upgrade_post( $id ) );
+		$this->assertSame( $raw, $wpdb->get_var( $wpdb->prepare( "SELECT meta_value FROM $wpdb->postmeta WHERE post_id = %d AND meta_key = %s", $id, $key ) ) );
+	}
+
+	public function citation_keys() {
+		return array(
+			'old location'  => array( 'mf2_cite' ),
+			'very old meta' => array( 'response' ),
+			'kind property' => array( 'mf2_bookmark-of' ),
+		);
+	}
+
+	public function test_unreadable_citation_is_not_replaced_by_an_older_one() {
+		global $wpdb;
+		$id = self::factory()->post->create();
+		set_post_kind( $id, 'bookmark' );
+		update_post_meta( $id, 'mf2_cite', array( 'url' => 'https://example.com/older' ) );
+		$raw = $this->add_unreadable_meta( $id, 'mf2_bookmark-of' );
+
+		$this->assertSame( array(), @Kind_Upgrade::upgrade_post( $id ) );
+		$this->assertSame( $raw, $wpdb->get_var( $wpdb->prepare( "SELECT meta_value FROM $wpdb->postmeta WHERE post_id = %d AND meta_key = %s", $id, 'mf2_bookmark-of' ) ) );
+		$this->assertTrue( metadata_exists( 'post', $id, 'mf2_cite' ) );
+	}
+
 	public function test_cli_upgrades_one_post() {
 		$id = $this->unclassified( array( 'mf2_like-of' => array( 'https://example.com/liked' ) ) );
 
