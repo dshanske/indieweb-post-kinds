@@ -1,7 +1,7 @@
 # Post Kinds #
 **Contributors:** [dshanske](https://profiles.wordpress.org/dshanske)  
 **Tags:** indieweb, interaction, posts, webmention, share, like, scrobble  
-**Stable tag:** 4.0.2  
+**Stable tag:** 4.0.3  
 **Requires at least:** 6.2  
 **Requires PHP:** 7.4  
 **Tested up to:** 7.2  
@@ -309,7 +309,7 @@ The template functions, hooks and view variables are listed in the [developer no
 
 ## Changelog ##
 
-### 4.0.3 ( unreleased ) ###
+### 4.0.3 ( 2026-12-23 ) ###
 * The settings page now has one table with a row per kind, showing whether the kind is enabled, whether its posts appear in the main feed, and whether search engines may list them, with an explanation of each. Existing choices are kept
 * Kinds can be hidden from search engines: their posts' own pages get `noindex` and are left out of the WordPress sitemap. No kind is hidden by default
 * Fix the 4.0.0 data upgrade deleting a citation stored by an older version when its data is damaged and can't be read. It is now left in place. Citations already deleted this way can only be restored from a backup
