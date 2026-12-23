@@ -272,6 +272,7 @@ class TaxonomyHooksTest extends WP_UnitTestCase {
 		$this->assertSame( 'A short note', Kind_Taxonomy::the_title( '', $post ) );
 
 		// With no content either, a placeholder keeps the row clickable.
+		add_filter( 'wp_insert_post_empty_content', '__return_false', 99 );
 		$empty = $this->kind_post( 'note', array( 'post_title' => '', 'post_content' => '', 'post_excerpt' => '' ) );
 		$this->assertSame( '&diams;', Kind_Taxonomy::the_title( '', $empty ) );
 	}
