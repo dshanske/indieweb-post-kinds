@@ -23,6 +23,7 @@ function post_kinds_uninstall_site() {
 		'kind_default',
 		'kind_embeds',
 		'kind_firehose',
+		'kind_noindex',
 		'kind_bottom',
 		'kind_display',
 		'kind_kses',

@@ -58,9 +58,17 @@ class Kind_Config {
 			'description'       => 'Kinds Showing in Main Archive',
 			'show_in_rest'      => false,
 			'default'           => array(),
-			'sanitize_callback' => array( static::class, 'sanitize_kind_list' ),
+			'sanitize_callback' => array( static::class, 'sanitize_main_feed' ),
 		);
 		register_setting( 'iwt_options', 'kind_firehose', $args );
+		$args = array(
+			'type'              => 'array',
+			'description'       => 'Kinds Hidden from Search Engines',
+			'show_in_rest'      => false,
+			'default'           => array(),
+			'sanitize_callback' => array( static::class, 'sanitize_kind_list' ),
+		);
+		register_setting( 'iwt_options', 'kind_noindex', $args );
 
 		$args = array(
 			'type'              => 'boolean',
@@ -152,7 +160,7 @@ class Kind_Config {
 	}
 
 	/**
-	 * Sanitizes a list of kinds: the kind_termslist and kind_firehose settings.
+	 * Sanitizes a list of kinds: the kind_termslist and kind_noindex settings.
 	 *
 	 * @since 4.0.0
 	 *
@@ -165,6 +173,39 @@ class Kind_Config {
 		}
 		$value = array_map( 'sanitize_key', array_filter( $value, 'is_string' ) );
 		return array_values( array_unique( array_intersect( $value, Kind_Taxonomy::get_kind_list() ) ) );
+	}
+
+	/**
+	 * Sanitizes the kind_firehose setting: the kinds shown in the main feed.
+	 *
+	 * An empty list means every kind is shown. A list of every kind in the
+	 * settings is saved that way too, so the main query isn't filtered for nothing.
+	 *
+	 * @since 4.0.3
+	 *
+	 * @param mixed $value Submitted value.
+	 * @return string[] Registered kind slugs, or an empty array for every kind.
+	 */
+	public static function sanitize_main_feed( $value ) {
+		$value = self::sanitize_kind_list( $value );
+		return array_diff( self::get_settings_kinds(), $value ) ? $value : array();
+	}
+
+	/**
+	 * Returns the kinds listed in the settings: note, and every kind registered to be shown there.
+	 *
+	 * @since 4.0.3
+	 *
+	 * @return string[] Kind slugs.
+	 */
+	private static function get_settings_kinds() {
+		$kinds = array();
+		foreach ( Kind_Taxonomy::get_kind_list() as $kind ) {
+			if ( 'note' === $kind || Kind_Taxonomy::get_post_kind_info( $kind )->show ) {
+				$kinds[] = $kind;
+			}
+		}
+		return $kinds;
 	}
 
 	/**
@@ -265,6 +306,12 @@ class Kind_Config {
 			array( 'label_for' => 'kind_base' )
 		);
 		add_settings_section(
+			'iwt-kinds',
+			__( 'Kinds', 'indieweb-post-kinds' ),
+			array( static::class, 'kinds_callback' ),
+			'iwt_options'
+		);
+		add_settings_section(
 			'iwt-content',
 			__(
 				'Content Options',
@@ -272,13 +319,6 @@ class Kind_Config {
 			),
 			array( static::class, 'options_callback' ),
 			'iwt_options'
-		);
-		add_settings_field(
-			'termslist',
-			__( 'Select All Kinds You Wish to Use', 'indieweb-post-kinds' ),
-			array( static::class, 'termcheck_callback' ),
-			'iwt_options',
-			'iwt-content'
 		);
 		add_settings_field(
 			'defaultkind',
@@ -296,17 +336,6 @@ class Kind_Config {
 			'iwt-content',
 			array(
 				'name' => 'kind_embeds',
-			)
-		);
-
-		add_settings_field(
-			'firehose',
-			__( 'Kinds to Show in Main Feed. Selecting None will Disable this Filter', 'indieweb-post-kinds' ),
-			array( static::class, 'kindmultiselect_callback' ),
-			'iwt_options',
-			'iwt-content',
-			array(
-				'name' => 'kind_firehose',
 			)
 		);
 
@@ -452,6 +481,77 @@ class Kind_Config {
 	}
 
 	/**
+	 * Outputs the per-kind settings: whether each kind is enabled, in the main feed and open to search engines.
+	 *
+	 * @since 4.0.3
+	 */
+	public static function kinds_callback() {
+		$kinds    = self::get_settings_kinds();
+		$enabled  = self::get_termslist();
+		$main     = self::sanitize_kind_list( get_option( 'kind_firehose' ) );
+		$hidden   = self::sanitize_kind_list( get_option( 'kind_noindex' ) );
+		$show_all = empty( $main );
+		$columns  = array(
+			'enabled' => __( 'Enabled', 'indieweb-post-kinds' ),
+			'main'    => __( 'Main feed', 'indieweb-post-kinds' ),
+			'search'  => __( 'Search engines', 'indieweb-post-kinds' ),
+		);
+		?>
+		<p><?php esc_html_e( 'Choose which kinds you use, and where posts of each kind can be found.', 'indieweb-post-kinds' ); ?></p>
+		<ul class="ul-disc">
+			<li><strong><?php echo esc_html( $columns['enabled'] ); ?></strong>: <?php esc_html_e( 'You can choose this kind when you write a post. Turning a kind off does not change posts you have already published. Note is always enabled, and the editor always offers Article and Reply.', 'indieweb-post-kinds' ); ?></li>
+			<li><strong><?php echo esc_html( $columns['main'] ); ?></strong>: <?php esc_html_e( 'Posts appear on your home page, in your main RSS and Atom feeds, and in results from your site\'s own search box. Posts of other kinds keep their own pages, and are still in their kind\'s archive and in the firehose feed, which has every kind. If no kind is ticked, every kind is shown.', 'indieweb-post-kinds' ); ?></li>
+			<li><strong><?php echo esc_html( $columns['search'] ); ?></strong>: <?php esc_html_e( 'Google, Bing and other search engines may list each post\'s own page. Untick a kind to ask them not to, and to leave its posts out of the WordPress sitemap. Visitors to your site and feed readers see no difference. You might do this for kinds that mostly point to other sites, such as bookmarks, so that people searching find the original page. If an SEO plugin makes your sitemap, exclude the posts there too.', 'indieweb-post-kinds' ); ?></li>
+		</ul>
+		<?php
+		// Keep stored choices for kinds that have no row.
+		foreach ( array(
+			'kind_termslist' => $enabled,
+			'kind_firehose'  => $main,
+			'kind_noindex'   => $hidden,
+		) as $name => $stored ) {
+			foreach ( $stored as $kind ) {
+				if ( ! in_array( $kind, $kinds, true ) || ( 'note' === $kind && 'kind_termslist' === $name ) ) {
+					printf( '<input type="hidden" name="%1$s[]" value="%2$s" />', esc_attr( $name ), esc_attr( $kind ) );
+				}
+			}
+		}
+		?>
+		<table class="widefat striped" id="kind-settings">
+			<thead>
+				<tr>
+					<th scope="col"><?php esc_html_e( 'Kind', 'indieweb-post-kinds' ); ?></th>
+					<?php
+					foreach ( $columns as $column ) {
+						printf( '<th scope="col">%s</th>', esc_html( $column ) );
+					}
+					?>
+				</tr>
+			</thead>
+			<tbody>
+			<?php
+			foreach ( $kinds as $kind ) {
+				$info = Kind_Taxonomy::get_post_kind_info( $kind );
+				$name = $info->singular_name;
+				echo '<tr>';
+				printf( '<th scope="row">%1$s<strong>%2$s</strong><br />%3$s</th>', Kind_Taxonomy::get_icon( $kind ), esc_html( $name ), esc_html( $info->description ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The plugin's own SVG icon markup.
+				if ( 'note' === $kind ) {
+					printf( '<td><input type="checkbox" checked="checked" disabled="disabled" aria-label="%s" /></td>', esc_attr( $name . ': ' . $columns['enabled'] ) );
+				} else {
+					printf( '<td><input type="checkbox" name="kind_termslist[]" value="%1$s" aria-label="%2$s" %3$s /></td>', esc_attr( $kind ), esc_attr( $name . ': ' . $columns['enabled'] ), checked( in_array( $kind, $enabled, true ), true, false ) );
+				}
+				printf( '<td><input type="checkbox" name="kind_firehose[]" value="%1$s" aria-label="%2$s" %3$s /></td>', esc_attr( $kind ), esc_attr( $name . ': ' . $columns['main'] ), checked( $show_all || in_array( $kind, $main, true ), true, false ) );
+				// The option lists hidden kinds: the hidden input submits the kind, and a ticked box replaces it with 0, which is dropped on save.
+				printf( '<td><input type="hidden" name="kind_noindex[%1$s]" value="%1$s" /><input type="checkbox" name="kind_noindex[%1$s]" value="0" aria-label="%2$s" %3$s /></td>', esc_attr( $kind ), esc_attr( $name . ': ' . $columns['search'] ), checked( in_array( $kind, $hidden, true ), false, false ) );
+				echo '</tr>';
+			}
+			?>
+			</tbody>
+		</table>
+		<?php
+	}
+
+	/**
 	 * Generate a Checkbox.
 	 *
 	 * @since 2.0.2
@@ -492,6 +592,7 @@ class Kind_Config {
 	 * Generate a Term List.
 	 *
 	 * @since 2.5.0
+	 * @deprecated 4.0.3 The settings page uses Kind_Config::kinds_callback().
 	 *
 	 * @access public
 	 */
@@ -514,6 +615,7 @@ class Kind_Config {
 	 * Outputs a multiple select of kinds for a setting.
 	 *
 	 * @since 3.6.0
+	 * @deprecated 4.0.3 The settings page uses Kind_Config::kinds_callback().
 	 *
 	 * @access public
 	 *

@@ -60,6 +60,10 @@ final class Kind_Taxonomy {
 		add_action( 'pre_get_posts', array( self::class, 'kind_alias_filter' ) );
 		add_action( 'pre_get_posts', array( self::class, 'kind_firehose_query' ), 99 );
 
+		// Keep the kinds hidden from search engines out of them.
+		add_filter( 'wp_robots', array( self::class, 'wp_robots' ) );
+		add_filter( 'wp_sitemaps_posts_query_args', array( self::class, 'sitemap_query_args' ), 10, 2 );
+
 		// Add Dropdown.
 		add_action( 'restrict_manage_posts', array( self::class, 'kind_dropdown' ), 10, 2 );
 
@@ -315,6 +319,55 @@ final class Kind_Taxonomy {
 		}
 		$query->set( 'tax_query', $tax_query );
 		return $query;
+	}
+
+	/**
+	 * Asks search engines not to list a post whose kind is hidden from them.
+	 *
+	 * @since 4.0.3
+	 *
+	 * @param array $robots Robots directives.
+	 * @return array Robots directives.
+	 */
+	public static function wp_robots( $robots ) {
+		if ( ! is_singular( 'post' ) ) {
+			return $robots;
+		}
+		$hidden = get_option( 'kind_noindex' );
+		if ( is_array( $hidden ) && in_array( get_post_kind_slug( get_queried_object_id() ), $hidden, true ) ) {
+			$robots['noindex'] = true;
+			unset( $robots['index'] );
+		}
+		return $robots;
+	}
+
+	/**
+	 * Leaves posts whose kind is hidden from search engines out of the WordPress sitemap.
+	 *
+	 * @since 4.0.3
+	 *
+	 * @param array  $args      WP_Query arguments.
+	 * @param string $post_type Post type of the sitemap.
+	 * @return array WP_Query arguments.
+	 */
+	public static function sitemap_query_args( $args, $post_type ) {
+		$hidden = get_option( 'kind_noindex' );
+		if ( 'post' !== $post_type || empty( $hidden ) || ! is_array( $hidden ) ) {
+			return $args;
+		}
+		$exclude = array(
+			'taxonomy' => 'kind',
+			'field'    => 'slug',
+			'terms'    => $hidden,
+			'operator' => 'NOT IN',
+		);
+		// Nest any existing query, so its relation still applies only to itself.
+		$args['tax_query'] = empty( $args['tax_query'] ) ? array( $exclude ) : array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Only runs for sitemaps, when kinds are hidden.
+			'relation' => 'AND',
+			$args['tax_query'],
+			$exclude,
+		);
+		return $args;
 	}
 
 	/**
