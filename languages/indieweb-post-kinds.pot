@@ -2,23 +2,23 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Post Kinds 4.0.2\n"
+"Project-Id-Version: Post Kinds 4.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/indieweb-post-kinds\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-19T03:09:43+00:00\n"
+"POT-Creation-Date: 2026-12-23T06:27:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: indieweb-post-kinds\n"
 
 #. Plugin Name of the plugin
 #: indieweb-post-kinds.php:7
-#: includes/class-kind-config.php:433
-#: includes/class-kind-config.php:434
-#: includes/class-kind-config.php:440
+#: includes/class-kind-config.php:462
+#: includes/class-kind-config.php:463
+#: includes/class-kind-config.php:469
 msgid "Post Kinds"
 msgstr ""
 
@@ -42,79 +42,107 @@ msgstr ""
 msgid "https://david.shanske.com"
 msgstr ""
 
-#: includes/class-kind-config.php:224
+#: includes/class-kind-config.php:265
 msgid "The allowed HTML must be a valid JSON object. The previous value has been kept."
 msgstr ""
 
-#: includes/class-kind-config.php:261
+#: includes/class-kind-config.php:302
 msgid "Kind base"
 msgstr ""
 
-#: includes/class-kind-config.php:269
+#: includes/class-kind-config.php:310
+msgid "Kinds"
+msgstr ""
+
+#: includes/class-kind-config.php:316
 msgid "Content Options"
 msgstr ""
 
-#: includes/class-kind-config.php:278
-msgid "Select All Kinds You Wish to Use"
-msgstr ""
-
-#: includes/class-kind-config.php:285
+#: includes/class-kind-config.php:325
 msgid "Default Kind for New Posts"
 msgstr ""
 
-#: includes/class-kind-config.php:293
+#: includes/class-kind-config.php:333
 msgid "Embed Sites into your Response"
 msgstr ""
 
-#: includes/class-kind-config.php:304
-msgid "Kinds to Show in Main Feed. Selecting None will Disable this Filter"
-msgstr ""
-
-#: includes/class-kind-config.php:315
+#: includes/class-kind-config.php:344
 msgid "Move Response to Bottom of Content"
 msgstr ""
 
-#: includes/class-kind-config.php:326
+#: includes/class-kind-config.php:355
 msgid "Display Before Kind"
 msgstr ""
 
-#: includes/class-kind-config.php:334
+#: includes/class-kind-config.php:363
 msgid "Show Icon"
 msgstr ""
 
-#: includes/class-kind-config.php:335
+#: includes/class-kind-config.php:364
 msgid "Show Text"
 msgstr ""
 
-#: includes/class-kind-config.php:336
+#: includes/class-kind-config.php:365
 msgid "Show Icon and Text"
 msgstr ""
 
-#: includes/class-kind-config.php:337
+#: includes/class-kind-config.php:366
 msgid "Display Nothing"
 msgstr ""
 
-#: includes/class-kind-config.php:345
+#: includes/class-kind-config.php:374
 msgid "Response Content Allowed Html Elements"
 msgstr ""
 
-#: includes/class-kind-config.php:356
+#: includes/class-kind-config.php:385
 msgid "Automatically add the Kind to the Title"
 msgstr ""
 
-#: includes/class-kind-config.php:593
+#: includes/class-kind-config.php:495
+msgid "Enabled"
+msgstr ""
+
+#: includes/class-kind-config.php:496
+msgid "Main feed"
+msgstr ""
+
+#: includes/class-kind-config.php:497
+msgid "Search engines"
+msgstr ""
+
+#: includes/class-kind-config.php:500
+msgid "Choose which kinds you use, and where posts of each kind can be found."
+msgstr ""
+
+#: includes/class-kind-config.php:502
+msgid "You can choose this kind when you write a post. Turning a kind off does not change posts you have already published. Note is always enabled, and the editor always offers Article and Reply."
+msgstr ""
+
+#: includes/class-kind-config.php:503
+msgid "Posts appear on your home page, in your main RSS and Atom feeds, and in results from your site's own search box. Posts of other kinds keep their own pages, and are still in their kind's archive and in the firehose feed, which has every kind. If no kind is ticked, every kind is shown."
+msgstr ""
+
+#: includes/class-kind-config.php:504
+msgid "Google, Bing and other search engines may list each post's own page. Untick a kind to ask them not to, and to leave its posts out of the WordPress sitemap. Visitors to your site and feed readers see no difference. You might do this for kinds that mostly point to other sites, such as bookmarks, so that people searching find the original page. If an SEO plugin makes your sitemap, exclude the posts there too."
+msgstr ""
+
+#: includes/class-kind-config.php:523
+msgid "Kind"
+msgstr ""
+
+#: includes/class-kind-config.php:695
 msgid "Indieweb Post Kinds"
 msgstr ""
 
-#: includes/class-kind-config.php:594
+#: includes/class-kind-config.php:696
 msgid "Adds support for responding and interacting with other sites."
 msgstr ""
 
-#: includes/class-kind-config.php:619
+#: includes/class-kind-config.php:721
 msgid "Post Properties"
 msgstr ""
 
-#: includes/class-kind-config.php:620
+#: includes/class-kind-config.php:722
 msgid ""
 "\n"
 " \t\t\t\t\t\t\t<p> The Post Properties tab represents the Microformats properties of a Post. For different kinds of posts, the different\n"
@@ -1418,184 +1446,184 @@ msgstr ""
 msgid "Number of Posts:"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:161
+#: includes/class-kind-taxonomy.php:165
 msgid "Unknown post kind."
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:363
+#: includes/class-kind-taxonomy.php:416
 msgid "The post kind, or false if the post has none."
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:621
+#: includes/class-kind-taxonomy.php:674
 msgid "Post Kinds replaces the IndieWeb Taxonomy plugin. Deactivate IndieWeb Taxonomy, then activate Post Kinds."
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:709
+#: includes/class-kind-taxonomy.php:762
 msgctxt "taxonomy general name"
 msgid "Kinds"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:710
+#: includes/class-kind-taxonomy.php:763
 msgctxt "taxonomy singular name"
 msgid "Kind"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:711
+#: includes/class-kind-taxonomy.php:764
 msgctxt "search locations"
 msgid "Search Kinds"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:712
+#: includes/class-kind-taxonomy.php:765
 msgctxt "popular kinds"
 msgid "Popular Kinds"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:713
+#: includes/class-kind-taxonomy.php:766
 msgctxt "all taxonomy items"
 msgid "All Kinds"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:714
+#: includes/class-kind-taxonomy.php:767
 msgctxt "taxonomy parent item"
 msgid "Parent Kind"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:715
+#: includes/class-kind-taxonomy.php:768
 msgctxt "taxonomy parent item with colon"
 msgid "Parent Kind:"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:716
+#: includes/class-kind-taxonomy.php:769
 msgid "This will appear on archives as the description if your theme supports"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:717
+#: includes/class-kind-taxonomy.php:770
 msgctxt "edit taxonomy item"
 msgid "Edit Kind"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:718
+#: includes/class-kind-taxonomy.php:771
 msgctxt "view taxonomy item"
 msgid "View Kind"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:719
+#: includes/class-kind-taxonomy.php:772
 msgctxt "update taxonomy item"
 msgid "Update Kind"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:720
+#: includes/class-kind-taxonomy.php:773
 msgctxt "add taxonomy item"
 msgid "Add New Kind"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:721
+#: includes/class-kind-taxonomy.php:774
 msgctxt "new taxonomy item"
 msgid "New Kind"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:722
+#: includes/class-kind-taxonomy.php:775
 msgctxt "separate kinds with commas"
 msgid "Separate kinds with commas"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:723
+#: includes/class-kind-taxonomy.php:776
 msgctxt "add or remove items"
 msgid "Add or remove kinds"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:724
+#: includes/class-kind-taxonomy.php:777
 msgctxt "choose most used"
 msgid "Choose from the most used kinds"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:725
+#: includes/class-kind-taxonomy.php:778
 msgctxt "no kinds found"
 msgid "No kinds found"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:726
+#: includes/class-kind-taxonomy.php:779
 msgctxt "no kinds"
 msgid "No kinds"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:727
+#: includes/class-kind-taxonomy.php:780
 msgid "Back to Kinds"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:728
+#: includes/class-kind-taxonomy.php:781
 msgid "Kind Link"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:729
+#: includes/class-kind-taxonomy.php:782
 msgid "A link to a kind"
 msgstr ""
 
 #. translators: 1: Taxonomy. Yearly archive title. 2: Year
 #. translators: 1: Taxonomy. 2: Month name and year
 #. translators: 1. Taxonomy . 1: Date
-#: includes/class-kind-taxonomy.php:1138
-#: includes/class-kind-taxonomy.php:1141
-#: includes/class-kind-taxonomy.php:1144
+#: includes/class-kind-taxonomy.php:1191
+#: includes/class-kind-taxonomy.php:1194
+#: includes/class-kind-taxonomy.php:1197
 #, php-format
 msgid "%1$1s - %2$2s"
 msgstr ""
 
 #. translators: 1: Taxonomy. Yearly archive title. 2: Year
-#: includes/class-kind-taxonomy.php:1138
+#: includes/class-kind-taxonomy.php:1191
 msgctxt "yearly archives date format"
 msgid "Y"
 msgstr ""
 
 #. translators: 1: Taxonomy. 2: Month name and year
-#: includes/class-kind-taxonomy.php:1141
+#: includes/class-kind-taxonomy.php:1194
 msgctxt "monthly archives date format"
 msgid "F Y"
 msgstr ""
 
 #. translators: 1. Taxonomy . 1: Date
-#: includes/class-kind-taxonomy.php:1144
+#: includes/class-kind-taxonomy.php:1197
 msgctxt "daily archives date format"
 msgid "F j, Y"
 msgstr ""
 
 #. translators: 1. Title 2. Translated term for Firehose Feed
-#: includes/class-kind-taxonomy.php:1148
+#: includes/class-kind-taxonomy.php:1201
 #, php-format
 msgid "%1$s - %2$2s"
 msgstr ""
 
 #. translators: 1. Title 2. Translated term for Firehose Feed
-#: includes/class-kind-taxonomy.php:1148
+#: includes/class-kind-taxonomy.php:1201
 msgid "Firehose"
 msgstr ""
 
 #. translators: 1: Title prefix. 2: Title.
-#: includes/class-kind-taxonomy.php:1154
+#: includes/class-kind-taxonomy.php:1207
 #, php-format
 msgctxt "archive title"
 msgid "%1$s %2$s"
 msgstr ""
 
 #. translators: All
-#: includes/class-kind-taxonomy.php:1481
+#: includes/class-kind-taxonomy.php:1534
 #, php-format
 msgid "All %1s"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:1673
+#: includes/class-kind-taxonomy.php:1726
 msgid "Invalid post"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:1676
+#: includes/class-kind-taxonomy.php:1729
 msgid "Invalid Kind"
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:1696
+#: includes/class-kind-taxonomy.php:1749
 msgid "Invalid post."
 msgstr ""
 
-#: includes/class-kind-taxonomy.php:1699
+#: includes/class-kind-taxonomy.php:1752
 msgid "Sorry, you are not allowed to set the kind of this post."
 msgstr ""
 

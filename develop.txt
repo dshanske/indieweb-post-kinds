@@ -1,4 +1,4 @@
-Developer notes for Post Kinds 4.0.2. Every function, method and hook listed here has a docblock in the code with its full parameters and return values.
+Developer notes for Post Kinds 4.0.3. Every function, method and hook listed here has a docblock in the code with its full parameters and return values.
 
 == Template functions ==
 
@@ -124,6 +124,7 @@ These still work, but report a deprecation notice when WP_DEBUG is on.
 * Since 4.0.0, the global functions `display_formatted_datetime()`, `divide_datetime()`, `build_datetime()`, `get_datetime_offset()`, `divide_interval()` and `build_interval()`. Use the Kind_Time methods of the same names. They will be removed in 5.0.0.
 * Since 4.0.0, the `MF2_Post` class. Use Kind_Post. It will be removed in a future major version.
 * Since 4.0.2, the `title` argument of `register_post_kind()`. Add a `name` field to the kind's properties instead, such as `Kind_Fields::title_field()`. `'title' => true` still adds one, and `Post_Kind::$title` reflects whether the properties have a name field.
+* Since 4.0.3, `Kind_Config::termcheck_callback()` and `Kind_Config::kindmultiselect_callback()`. The settings page uses `Kind_Config::kinds_callback()` instead. These two report no notice.
 
 == Styling icons ==
 
