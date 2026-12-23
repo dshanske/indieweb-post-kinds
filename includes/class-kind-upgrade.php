@@ -286,12 +286,17 @@ class Kind_Upgrade {
 		$value  = $stored;
 		$remove = array();
 
+		// Never replace or delete a citation that can't be read; the raw value may still be recoverable.
+		if ( self::is_unreadable( $post_id, $key ) || ( empty( $value ) && self::is_unreadable( $post_id, 'mf2_cite' ) ) ) {
+			return $changes;
+		}
+
 		if ( empty( $value ) ) {
 			if ( metadata_exists( 'post', $post_id, 'mf2_cite' ) ) {
 				$value     = get_post_meta( $post_id, 'mf2_cite', true );
 				$remove[]  = 'mf2_cite';
 				$changes[] = 'moved mf2_cite to ' . $key;
-			} elseif ( metadata_exists( 'post', $post_id, 'response' ) ) {
+			} elseif ( metadata_exists( 'post', $post_id, 'response' ) && ! self::is_unreadable( $post_id, 'response' ) ) {
 				$value     = self::response_to_jf2( get_post_meta( $post_id, 'response', true ) );
 				$remove[]  = 'response';
 				$changes[] = 'moved response to ' . $key;
@@ -316,6 +321,22 @@ class Kind_Upgrade {
 			delete_post_meta( $post_id, $old );
 		}
 		return $changes;
+	}
+
+	/**
+	 * Whether a post has a meta value that can't be unserialized.
+	 *
+	 * WordPress returns false for these. It happens when the text inside a
+	 * serialized value changes length, such as in a database charset conversion.
+	 *
+	 * @since 4.0.3
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param string $key     Meta key.
+	 * @return bool
+	 */
+	private static function is_unreadable( $post_id, $key ) {
+		return metadata_exists( 'post', $post_id, $key ) && false === get_post_meta( $post_id, $key, true );
 	}
 
 	/**
