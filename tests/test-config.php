@@ -72,8 +72,9 @@ class ConfigTest extends WP_UnitTestCase {
 		global $wp_settings_fields, $wp_settings_sections;
 
 		$this->assertArrayHasKey( 'iwt-content', $wp_settings_sections['iwt_options'] );
+		$this->assertSame( array( 'Kind_Config', 'kinds_callback' ), $wp_settings_sections['iwt_options']['iwt-kinds']['callback'] );
 		$fields = $wp_settings_fields['iwt_options']['iwt-content'];
-		foreach ( array( 'termslist', 'defaultkind', 'embeds', 'firehose', 'bottom', 'display', 'title' ) as $id ) {
+		foreach ( array( 'defaultkind', 'embeds', 'bottom', 'display', 'title' ) as $id ) {
 			$this->assertArrayHasKey( $id, $fields, $id );
 		}
 		$this->assertSame( array( 'Kind_Config', 'checkbox_callback' ), $fields['embeds']['callback'] );
