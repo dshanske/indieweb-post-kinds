@@ -30,12 +30,12 @@ class ConfigTest extends WP_UnitTestCase {
 		Kind_Config::init();
 
 		$settings = get_registered_settings();
-		foreach ( array( 'kind_termslist', 'kind_default', 'kind_embeds', 'kind_firehose', 'kind_bottom', 'kind_display', 'kind_kses', 'kind_title' ) as $name ) {
+		foreach ( array( 'kind_termslist', 'kind_default', 'kind_embeds', 'kind_firehose', 'kind_noindex', 'kind_bottom', 'kind_display', 'kind_kses', 'kind_title' ) as $name ) {
 			$this->assertArrayHasKey( $name, $settings, $name );
 			$this->assertSame( 'iwt_options', $settings[ $name ]['group'], $name );
 		}
 		$this->assertSame( 'permalink', $settings['kind_base']['group'] );
-		$this->assertSame( array( 'Kind_Config', 'sanitize_kind_list' ), $settings['kind_firehose']['sanitize_callback'] );
+		$this->assertSame( array( 'Kind_Config', 'sanitize_main_feed' ), $settings['kind_firehose']['sanitize_callback'] );
 
 		$this->assertSame( 10, has_action( 'admin_init', array( 'Kind_Config', 'admin_init' ) ) );
 		$this->assertSame( 11, has_action( 'admin_menu', array( 'Kind_Config', 'admin_menu' ) ) );
