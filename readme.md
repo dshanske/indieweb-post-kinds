@@ -310,6 +310,8 @@ The template functions, hooks and view variables are listed in the [developer no
 ## Changelog ##
 
 ### 4.0.3 ( unreleased ) ###
+* The settings page now has one table with a row per kind, showing whether the kind is enabled, whether its posts appear in the main feed, and whether search engines may list them, with an explanation of each. Existing choices are kept
+* Kinds can be hidden from search engines: their posts' own pages get `noindex` and are left out of the WordPress sitemap. No kind is hidden by default
 * Fix the 4.0.0 data upgrade deleting a citation stored by an older version when its data is damaged and can't be read. It is now left in place. Citations already deleted this way can only be restored from a backup
 
 ### 4.0.2 ( 2026-11-18 ) ###
